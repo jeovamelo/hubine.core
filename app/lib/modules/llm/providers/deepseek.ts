@@ -35,6 +35,13 @@ export default class DeepseekProvider extends BaseProvider {
       maxCompletionTokens: 8192,
     },
     {
+      name: 'deepseek-v4-flash',
+      label: 'DeepSeek V4 Flash',
+      provider: 'Deepseek',
+      maxTokenAllowed: 64000,
+      maxCompletionTokens: 8192,
+    },
+    {
       name: 'deepseek-v3.2',
       label: 'DeepSeek V3.2 (Coding + Tool Use)',
       provider: 'Deepseek',

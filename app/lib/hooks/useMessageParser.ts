@@ -18,6 +18,7 @@ const messageParser = new EnhancedStreamingMessageParser({
       logger.trace('onArtifactClose');
 
       workbenchStore.updateArtifact(data, { closed: true });
+      workbenchStore.ensureProjectStarted(data);
     },
     onActionOpen: (data) => {
       logger.trace('onActionOpen', data.action);

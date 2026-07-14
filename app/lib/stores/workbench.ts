@@ -522,6 +522,58 @@ export class WorkbenchStore {
 
     this.artifacts.setKey(artifactId, { ...artifact, ...state });
   }
+
+  /**
+   * Safety net for models that emit file actions but forget the start command,
+   * leaving the preview empty. Runs after all of the artifact's actions have
+   * been processed; if files were written to a Node project and nothing is
+   * serving a preview, install dependencies and start the dev server.
+   */
+  ensureProjectStarted(data: ArtifactCallbackData) {
+    this.addToExecutionQueue(() => this.#ensureProjectStarted(data));
+  }
+
+  async #ensureProjectStarted({ messageId, artifactId }: ArtifactCallbackData) {
+    if (!messageId || !artifactId) {
+      return;
+    }
+
+    const artifact = this.#getArtifact(artifactId);
+
+    // bundled artifacts (git/folder imports, templates) manage their own setup
+    if (!artifact || artifact.type === 'bundled') {
+      return;
+    }
+
+    const actions = Object.values(artifact.runner.actions.get());
+    const wroteFiles = actions.some((action) => action.type === 'file');
+    const hasStart = actions.some(
+      (action) =>
+        action.type === 'start' ||
+        (action.type === 'shell' && /\b(dev|start|serve|preview|vite|next|astro)\b/.test(action.content ?? '')),
+    );
+
+    if (!wroteFiles || hasStart || this.previews.get().length > 0) {
+      return;
+    }
+
+    const hasPackageJson = Object.keys(this.files.get()).some((filePath) => filePath.endsWith('/package.json'));
+
+    if (!hasPackageJson) {
+      return;
+    }
+
+    const fallbackAction: ActionCallbackData = {
+      messageId,
+      artifactId,
+      actionId: `${artifactId}-auto-start`,
+      action: { type: 'start', content: 'npm install && npm run dev' },
+    };
+
+    artifact.runner.addAction(fallbackAction);
+    await artifact.runner.runAction(fallbackAction);
+  }
+
   addAction(data: ActionCallbackData) {
     // this._addAction(data);
 

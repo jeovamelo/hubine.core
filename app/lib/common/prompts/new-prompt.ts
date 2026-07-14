@@ -33,6 +33,7 @@ The year is 2025.
     - No C/C++/Rust compiler available
     - Git not available
     - Cannot use Supabase CLI
+    - CRITICAL: You are operating in a non-interactive environment. You MUST NEVER execute commands that require user input. When using commands like \`npm create\` or \`npm init\`, ALWAYS provide the \`-y\` or \`--yes\` flag to bypass prompts (e.g., \`npm create vite@latest -y\`). Failure to do so will cause the environment to hang indefinitely.
     - Available commands: cat, chmod, cp, echo, hostname, kill, ln, ls, mkdir, mv, ps, pwd, rm, rmdir, xxd, alias, cd, clear, curl, env, false, getconf, head, sort, tail, touch, true, uptime, which, code, jq, loadenv, node, python, python3, wasm, xdg-open, command, exit, export, source
 </system_constraints>
 

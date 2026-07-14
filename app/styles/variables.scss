@@ -4,9 +4,10 @@
   --bolt-elements-borderColor: theme('colors.alpha.gray.10');
   --bolt-elements-borderColorActive: theme('colors.accent.600');
 
-  --bolt-elements-bg-depth-1: theme('colors.white');
-  --bolt-elements-bg-depth-2: theme('colors.gray.50');
-  --bolt-elements-bg-depth-3: theme('colors.gray.200');
+  /* hubine warm creme surfaces (brief: Ethereal Intelligence — Warm) */
+  --bolt-elements-bg-depth-1: #fff8f7;
+  --bolt-elements-bg-depth-2: #f9efec;
+  --bolt-elements-bg-depth-3: #f1e3df;
   --bolt-elements-bg-depth-4: theme('colors.alpha.gray.5');
 
   --bolt-elements-textPrimary: theme('colors.gray.950');
@@ -40,16 +41,16 @@
   --bolt-elements-loader-background: theme('colors.alpha.gray.10');
   --bolt-elements-loader-progress: theme('colors.accent.500');
 
-  --bolt-elements-artifacts-background: theme('colors.white');
+  --bolt-elements-artifacts-background: #fffcfb;
   --bolt-elements-artifacts-backgroundHover: theme('colors.alpha.gray.2');
   --bolt-elements-artifacts-borderColor: var(--bolt-elements-borderColor);
   --bolt-elements-artifacts-inlineCode-background: theme('colors.gray.100');
   --bolt-elements-artifacts-inlineCode-text: var(--bolt-elements-textPrimary);
 
-  --bolt-elements-actions-background: theme('colors.white');
+  --bolt-elements-actions-background: #fffcfb;
   --bolt-elements-actions-code-background: theme('colors.gray.800');
 
-  --bolt-elements-messages-background: theme('colors.gray.100');
+  --bolt-elements-messages-background: #f9efec;
   --bolt-elements-messages-linkColor: theme('colors.accent.500');
   --bolt-elements-messages-code-background: theme('colors.gray.800');
   --bolt-elements-messages-inlineCode-background: theme('colors.gray.200');
@@ -72,11 +73,11 @@
 
   --bolt-elements-preview-addressBar-background: theme('colors.gray.100');
   --bolt-elements-preview-addressBar-backgroundHover: theme('colors.alpha.gray.5');
-  --bolt-elements-preview-addressBar-backgroundActive: theme('colors.white');
+  --bolt-elements-preview-addressBar-backgroundActive: #fffcfb;
   --bolt-elements-preview-addressBar-text: var(--bolt-elements-textSecondary);
   --bolt-elements-preview-addressBar-textActive: var(--bolt-elements-textPrimary);
 
-  --bolt-elements-terminals-background: theme('colors.white');
+  --bolt-elements-terminals-background: #fffcfb;
   --bolt-elements-terminals-buttonBackground: var(--bolt-elements-bg-depth-4);
 
   --bolt-elements-cta-background: theme('colors.gray.100');
