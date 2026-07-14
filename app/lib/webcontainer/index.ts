@@ -1,4 +1,4 @@
-import { WebContainer } from '@webcontainer/api';
+import { SocketWebContainer } from './socket-webcontainer';
 import { WORK_DIR_NAME } from '~/utils/constants';
 import { cleanStackTrace } from '~/utils/stacktrace';
 
@@ -14,7 +14,7 @@ if (import.meta.hot) {
   import.meta.hot.data.webcontainerContext = webcontainerContext;
 }
 
-export let webcontainer: Promise<WebContainer> = new Promise(() => {
+export let webcontainer: Promise<any> = new Promise(() => {
   // noop for ssr
 });
 
@@ -23,11 +23,8 @@ if (!import.meta.env.SSR) {
     import.meta.hot?.data.webcontainer ??
     Promise.resolve()
       .then(() => {
-        return WebContainer.boot({
-          coep: 'credentialless',
-          workdirName: WORK_DIR_NAME,
-          forwardPreviewErrors: true, // Enable error forwarding from iframes
-        });
+        // Usa o nosso adapter que conecta ao socket local ao invés do WebContainer.boot
+        return new SocketWebContainer();
       })
       .then(async (webcontainer) => {
         webcontainerContext.loaded = true;
@@ -39,7 +36,7 @@ if (!import.meta.env.SSR) {
         await webcontainer.setPreviewScript(inspectorScript);
 
         // Listen for preview errors
-        webcontainer.on('preview-message', (message) => {
+        webcontainer.on('preview-message', (message: any) => {
           console.log('WebContainer preview message:', message);
 
           // Handle both uncaught exceptions and unhandled promise rejections

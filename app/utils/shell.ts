@@ -305,13 +305,22 @@ export class BoltShell {
       }
 
       // Check if command completion signal with exit code
-      const [, osc, , , code] = text.match(/\x1b\]654;([^\x07=]+)=?((-?\d+):(\d+))?\x07/) || [];
+      // (um mesmo chunk pode conter vários OSCs, ex.: exit seguido de prompt)
+      let reachedWaitCode = false;
 
-      if (osc === 'exit') {
-        exitCode = parseInt(code, 10);
+      for (const match of text.matchAll(/\x1b\]654;([^\x07=]+)=?((-?\d+):(\d+))?\x07/g)) {
+        const [, osc, , , code] = match;
+
+        if (osc === 'exit') {
+          exitCode = parseInt(code, 10);
+        }
+
+        if (osc === waitCode) {
+          reachedWaitCode = true;
+        }
       }
 
-      if (osc === waitCode) {
+      if (reachedWaitCode) {
         break;
       }
     }
